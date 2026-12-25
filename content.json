@@ -17,7 +17,13 @@
     "contact": "Contact",
     "posts": "Posts",
     "music": "Music",
+    "photography": "Photography",
     "cv": "Resume / CV"
+  },
+  "intro": {
+    "posts": "Notes and stories from things I am learning and doing.",
+    "music": "I do music xd",
+    "photography": "Photos from my trips and photowalks."
   },
   "stats": [
     {
@@ -159,5 +165,6 @@
       "link": "https://youtu.be/XCiLnemYf2g?si=0xm4C9-hZvHC_egG",
       "media": []
     }
-  ]
+  ],
+  "photos": []
 }
