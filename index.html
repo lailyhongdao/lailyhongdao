@@ -15,7 +15,7 @@ a{color:inherit;text-underline-offset:3px}
 header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--ink);z-index:2}
 header .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;padding-top:12px;padding-bottom:12px}
 .brand{font-weight:600;text-decoration:none;letter-spacing:.02em}
-nav{display:flex;gap:6px}
+nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 nav a{text-decoration:none;font-size:13px;padding:3px 11px;border:1px solid transparent;border-radius:99px}
 nav a:hover{border-color:var(--line)}
 nav a.on{border-color:var(--ink)}
@@ -63,168 +63,257 @@ footer{border-top:1px solid var(--line);font-size:12px;color:var(--mute);padding
 .cards,.videos,form{grid-template-columns:1fr}
 .row{grid-template-columns:1fr;gap:2px}
 }
+nav button{border-color:var(--line);border-radius:99px;padding:3px 11px;justify-self:auto}
+dialog{margin:auto;width:min(360px,92vw);border:1px solid var(--ink);border-radius:8px;padding:20px}
+dialog::backdrop{background:rgba(0,0,0,.35)}
+dialog form{grid-template-columns:1fr}
+.media img,.media video,.media iframe{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line);margin-top:10px}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tools button,.add,.x{font-size:11.5px;padding:2px 9px}
+.add{margin-top:10px}
+.item{min-width:0}
+[contenteditable]{outline:1px dashed #999;outline-offset:2px;min-width:30px}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px;background:var(--bg);border-top:1px solid var(--ink);z-index:3}
+#bar[hidden]{display:none}
+body.admin{padding-bottom:110px}
+#msg{width:100%;text-align:center;font-size:12px}
 </style>
 </head>
 <body>
 
 <header><div class="wrap">
-  <a class="brand" href="#home">Lai Ly Hong Dao</a>
+  <a class="brand" href="#home" data-k="brand"></a>
   <nav>
-    <a href="#home">Home</a>
-    <a href="#posts">Posts</a>
-    <a href="#music">Music</a>
-    <a href="#cv">Resume/CV</a>
+    <a href="#home">Home</a><a href="#posts">Posts</a><a href="#music">Music</a><a href="#cv">Resume/CV</a>
+    <button type="button" id="gameBtn">Guess number</button>
   </nav>
 </div></header>
 
 <main class="wrap">
-
-<!-- ========== HOME ========== -->
 <div class="page" id="home">
-  <div class="hero">
-    <h1>Hi, I'm Dao.</h1>
-    <div class="sub">IT student at VNUHCM University of Science · Violinist &amp; keyboardist</div>
-    <!-- Upload DaoLai.jpg next to index.html; hidden if missing -->
-    <img class="photo" src="DaoLai.jpg" alt="Lai Ly Hong Dao" onerror="this.remove()">
-  </div>
-
-  <section>
-    <h2>About me</h2>
-    <p>I am an Information Technology student in Ho Chi Minh City with a background in Literature from the VNUHCM High School for the Gifted. I care about organizational leadership, resource mobilization and music, and I enjoy turning ideas into community projects and live performances. I am interested in how organizations work, how processes can be improved, and how technology can stay human-centered.</p>
-    <div class="links">
-      <a href="mailto:lyhongdaolai.cntt@gmail.com">lyhongdaolai.cntt@gmail.com</a>
-      <a href="https://linkedin.com/in/lailyhongdao" target="_blank" rel="noopener">LinkedIn</a>
-      <span>Ho Chi Minh City, Vietnam</span>
-    </div>
+  <h1 data-k="name"></h1>
+  <div class="sub" data-k="sub"></div>
+  <div id="photo"></div>
+  <section><h2 data-k="t.about"></h2><p data-k="about"></p>
+    <div class="links"><a id="mail" data-k="email"></a><a id="in" target="_blank" rel="noopener">LinkedIn</a><span data-k="location"></span></div>
   </section>
-
-  <section>
-    <h2>At a glance</h2>
-    <div class="glance">
-      <div class="stat"><b>65M+</b><span>VND raised for charity in 10 days</span></div>
-      <div class="stat"><b>45M</b><span>VND mobilized for a charity concert</span></div>
-      <div class="stat"><b>45</b><span>people led in a 21-song concert</span></div>
-      <div class="stat"><b>42</b><span>visually impaired children supported</span></div>
-      <div class="stat"><b>80K+</b><span>views on 4 MVs with my violin arrangements</span></div>
-      <div class="stat"><b>10+</b><span>major events performed at</span></div>
-      <div class="stat"><b>+70%</b><span>program sign-ups through an ambassador campaign</span></div>
-      <div class="stat"><b>100+</b><span>students engaged in academic programs</span></div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Projects</h2>
-    <div class="cards">
-      <article class="card"><div class="tag">Music · 2025</div><h3>Dong Thanh Tuong Ung</h3><p>Head Organizer of a 21-song joint concert. Funded by tickets and 4 sponsors, with all net profits donated to Bung Sang Shelter for the Blind.</p></article>
-      <article class="card"><div class="tag">Music · 2023–2026</div><h3>PTNK Performing Arts Club</h3><p>Vice President, Partnership Lead, violin arranger and keyboardist. Directed the debut minishow "Tinh-Tinh" (120+ attendees).</p></article>
-      <article class="card"><div class="tag">Community · 2024</div><h3>SE Project</h3><p>Vice President of a literature-led initiative: trained 50 members, ran a cookie fundraiser and taught 50 underprivileged children.</p></article>
-      <article class="card"><div class="tag">Business · 2025</div><h3>CanLab Community</h3><p>Business Development Intern: go-to-market outreach, user research on 30 responses and a 20-ambassador campaign.</p></article>
-    </div>
-  </section>
-
-  <section>
-    <h2>Milestones</h2>
-    <div class="row"><time>2026</time><div><h3>VNUHCM University of Science</h3><p>Bachelor of Information Technology, Government STEM Scholarship. Academy Department Intern, Student Activities Board.</p></div></div>
-    <div class="row"><time>2026</time><div><h3>Awards</h3><p>Silver Team Award, Higher Distinction, World Economics Cup (International). VietSeeds Women Empowerment Scholar.</p></div></div>
-    <div class="row"><time>2025</time><div><h3>Economics &amp; music</h3><p>Third Prize, Vietnam Economics Olympiad (National). ABRSM Violin Grade 5, Merit.</p></div></div>
-    <div class="row"><time>2025</time><div><h3>On stage</h3><p>Organized Dong Thanh Tuong Ung. Third Prize at PTNK Got Style.</p></div></div>
-    <div class="row"><time>2024</time><div><h3>SE Project</h3><p>Became Vice President of a community initiative.</p></div></div>
-    <div class="row"><time>2023–2026</time><div><h3>VNUHCM High School for the Gifted</h3><p>Literature Specialized Class, GPA 3.88/4.0, Academic Excellence Scholarship.</p></div></div>
-  </section>
-
-  <section>
-    <h2>Contact</h2>
+  <section><h2 data-k="t.glance"></h2><div class="glance" data-list="stats"></div></section>
+  <section><h2 data-k="t.projects"></h2><div class="cards" data-list="projects"></div></section>
+  <section><h2 data-k="t.milestones"></h2><div data-list="milestones"></div></section>
+  <section><h2 data-k="t.contact"></h2>
     <form id="contact">
-      <input name="name" placeholder="Your name" aria-label="Your name" required>
-      <input name="email" type="email" placeholder="Your email" aria-label="Your email" required>
-      <input class="full" name="_subject" placeholder="Subject" aria-label="Subject" required>
-      <textarea class="full" name="message" rows="5" placeholder="Message" aria-label="Message" required></textarea>
-      <button type="submit">Send message</button>
+      <input name="name" placeholder="Your name" required>
+      <input name="email" type="email" placeholder="Your email" required>
+      <input class="full" name="_subject" placeholder="Subject" required>
+      <textarea class="full" name="message" rows="5" placeholder="Message" required></textarea>
+      <button>Send message</button>
       <p id="status" class="full" role="status"></p>
     </form>
   </section>
 </div>
-
-<!-- ========== POSTS ========== -->
-<div class="page" id="posts">
-  <div class="page-title">Posts</div>
-  <div id="post-list"></div>
-</div>
-
-<!-- ========== MUSIC ========== -->
-<div class="page" id="music">
-  <div class="page-title">Music</div>
-  <div id="video-list"></div>
-</div>
-
-<!-- ========== CV ========== -->
-<div class="page" id="cv">
-  <div class="page-title">Resume / CV</div>
-  <div class="bar"><a class="btn" href="CV.pdf" target="_blank">Open PDF</a><a class="btn" href="CV.pdf" download>Download</a></div>
+<div class="page" id="posts"><div class="page-title" data-k="t.posts"></div><div data-list="posts"></div></div>
+<div class="page" id="music"><div class="page-title" data-k="t.music"></div><div class="videos" data-list="videos"></div></div>
+<div class="page" id="cv"><div class="page-title" data-k="t.cv"></div>
+  <div class="bar"><a class="btn" id="cvOpen" target="_blank">Open PDF</a><a class="btn" id="cvDown" download="CV.pdf">Download</a></div>
   <div id="pdf"></div>
 </div>
-
 </main>
-<footer><div class="wrap">© 2026 Lai Ly Hong Dao</div></footer>
+<footer><div class="wrap" data-k="footer"></div></footer>
+
+<dialog id="game">
+  <form id="guessForm">
+    <b>Guess number</b>
+    <span>I'm thinking of a number from 1 to 100.</span>
+    <input id="guess" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your guess">
+    <span id="hint" role="status"></span>
+    <div class="tools"><button>Guess</button><button type="button" id="again">New game</button><button type="button" id="close">Close</button></div>
+  </form>
+</dialog>
+
+<div id="bar" hidden>
+  <button id="publish">Đăng lên web</button>
+  <button id="newPhoto">Đổi ảnh</button>
+  <button id="newCV">Đổi CV</button>
+  <button id="linkIn">Link LinkedIn</button>
+  <button id="setup">Cài đặt GitHub</button>
+  <button id="exit">Thoát</button>
+  <div id="msg" role="status">Bấm vào chữ có viền nét đứt để sửa.</div>
+</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
-/* ===== EDIT YOUR CONTENT HERE ===== */
-const POSTS = [
-  // {title:"My first post", date:"2026-12-25", body:"Write here..."},
-];
-const VIDEOS = [
-  // YouTube: the code after "v=" in the video link
-  // {title:"Violin cover", youtube:"VIDEO_ID"},
-  // Or a file uploaded to the repo:
-  // {title:"Live at PTNK", file:"videos/live.mp4"},
-];
-/* ================================== */
+const PASS_HASH = 'f246c6f275f312c8356c02b85b5d5a44deb905f0ee474aea124b8a3f8f178d88';
 
-const el = (tag, props = {}) => Object.assign(document.createElement(tag), props);
+/* Nội dung mặc định. Sau lần "Đăng" đầu tiên, web dùng content.json */
+let data = {
+  brand:'Lai Ly Hong Dao', name:"Hi, I'm Dao.",
+  sub:'IT student at VNUHCM University of Science · Violinist & keyboardist',
+  photo:'DaoLai.jpg', cv:'CV.pdf',
+  about:'I am an Information Technology student in Ho Chi Minh City with a background in Literature from the VNUHCM High School for the Gifted. I care about organizational leadership, resource mobilization and music, and I enjoy turning ideas into community projects and live performances. I am interested in how organizations work, how processes can be improved, and how technology can stay human-centered.',
+  email:'lyhongdaolai.cntt@gmail.com', linkedin:'https://linkedin.com/in/lailyhongdao',
+  location:'Ho Chi Minh City, Vietnam', footer:'© 2026 Lai Ly Hong Dao',
+  t:{about:'About me', glance:'At a glance', projects:'Projects', milestones:'Milestones', contact:'Contact', posts:'Posts', music:'Music', cv:'Resume / CV'},
+  stats:[
+    ['65M+','VND raised for charity in 10 days'], ['45M','VND mobilized for a charity concert'],
+    ['45','people led in a 21-song concert'], ['42','visually impaired children supported'],
+    ['80K+','views on 4 MVs with my violin arrangements'], ['10+','major events performed at'],
+    ['+70%','program sign-ups through an ambassador campaign'], ['100+','students engaged in academic programs']
+  ].map(([num,label]) => ({num,label})),
+  projects:[
+    ['Music · 2025','Dong Thanh Tuong Ung','Head Organizer of a 21-song joint concert. Funded by tickets and 4 sponsors, with all net profits donated to Bung Sang Shelter for the Blind.'],
+    ['Music · 2023–2026','PTNK Performing Arts Club','Vice President, Partnership Lead, violin arranger and keyboardist. Directed the debut minishow "Tinh-Tinh" (120+ attendees).'],
+    ['Community · 2024','SE Project','Vice President of a literature-led initiative: trained 50 members, ran a cookie fundraiser and taught 50 underprivileged children.'],
+    ['Business · 2025','CanLab Community','Business Development Intern: go-to-market outreach, user research on 30 responses and a 20-ambassador campaign.']
+  ].map(([tag,title,text]) => ({tag,title,text,link:'',media:[]})),
+  milestones:[
+    ['2026','VNUHCM University of Science','Bachelor of Information Technology, Government STEM Scholarship. Academy Department Intern, Student Activities Board.'],
+    ['2026','Awards','Silver Team Award, Higher Distinction, World Economics Cup (International). VietSeeds Women Empowerment Scholar.'],
+    ['2025','Economics & music','Third Prize, Vietnam Economics Olympiad (National). ABRSM Violin Grade 5, Merit.'],
+    ['2025','On stage','Organized Dong Thanh Tuong Ung. Third Prize at PTNK Got Style.'],
+    ['2024','SE Project','Became Vice President of a community initiative.'],
+    ['2023–2026','VNUHCM High School for the Gifted','Literature Specialized Class, GPA 3.88/4.0, Academic Excellence Scholarship.']
+  ].map(([year,title,text]) => ({year,title,text})),
+  posts:[], videos:[]
+};
 
-const postList = document.getElementById('post-list');
-if (!POSTS.length) postList.append(el('div', {className:'empty', textContent:'No posts yet.'}));
-POSTS.forEach(p => {
-  const d = el('details');
-  d.append(el('summary', {textContent: p.date + ' · ' + p.title}), el('p', {textContent: p.body}));
-  postList.append(d);
-});
+const $ = s => document.querySelector(s);
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+let admin = false, dirty = false;
+const pending = {};                       // file chờ đăng: đường dẫn -> File
+const previews = {};                      // đường dẫn -> link xem trước
+let published = [];                       // file trong media/ đang được dùng
+const url = p => previews[p] || p;
+const safe = u => /^(https?:|mailto:)/i.test(u || '') ? u : '';
+const used = () => [data.photo, ...[...data.projects, ...data.posts, ...data.videos].flatMap(i => (i.media || []).map(m => m.src))].filter(p => p && p.startsWith('media/'));
+const changed = () => { dirty = true; };
+const say = t => $('#msg').textContent = t;
+const btn = (text, onclick, cls = '') => el('button', {type:'button', textContent:text, onclick, className:cls});
 
-const videoList = document.getElementById('video-list');
-if (!VIDEOS.length) videoList.append(el('div', {className:'empty', textContent:'Performance videos coming soon.'}));
-else videoList.className = 'videos';
-VIDEOS.forEach(v => {
-  const fig = el('figure');
-  const player = v.youtube
-    ? el('iframe', {src:'https://www.youtube.com/embed/' + v.youtube, title:v.title, allowFullscreen:true, loading:'lazy'})
-    : el('video', {src:v.file, controls:true, preload:'metadata'});
-  fig.append(player, el('figcaption', {textContent:v.title}));
-  videoList.append(fig);
-});
+/* ---------- Hiển thị ---------- */
+function editable(node, obj, key){
+  node.textContent = obj[key] || '';
+  if (admin) {
+    node.contentEditable = 'plaintext-only';
+    node.oninput = () => { obj[key] = node.innerText.trim(); changed(); };
+  } else node.removeAttribute('contenteditable');
+  return node;
+}
+const field = (tag, obj, key, props) => editable(el(tag, props), obj, key);
 
-/* Draw CV.pdf inside the page (also works on phones) */
-let cvLoaded = false;
+function pickFile(accept, done){
+  const input = el('input', {type:'file', accept});
+  input.onchange = () => {
+    const f = input.files[0];
+    if (!f) return;
+    if (f.size > 25e6) return alert('File lớn hơn 25MB. Hãy đưa lên YouTube rồi dán link.');
+    done(f);
+  };
+  input.click();
+}
+function addFile(f, path){
+  path = path || 'media/' + Date.now() + '-' + f.name.replace(/[^\w.-]/g, '_');
+  pending[path] = f;
+  previews[path] = URL.createObjectURL(f);
+  changed();
+  return path;
+}
+
+function mediaBox(item){
+  const box = el('div', {className:'media'});
+  const yt = (item.link || '').match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
+  if (yt) box.append(el('iframe', {src:'https://www.youtube.com/embed/' + yt[1], allowFullscreen:true, loading:'lazy'}));
+  (item.media || []).forEach((m, i) => {
+    box.append(m.type === 'video' ? el('video', {src:url(m.src), controls:true, preload:'metadata'}) : el('img', {src:url(m.src), alt:item.title || ''}));
+    if (admin) box.append(btn('Xóa ảnh/video này', () => { item.media.splice(i, 1); changed(); render(); }, 'x'));
+  });
+  return box;
+}
+
+function heading(item){
+  const h = el('h3');
+  if (!admin && safe(item.link)) h.append(el('a', {href:item.link, target:'_blank', rel:'noopener', textContent:item.title + ' ↗'}));
+  else editable(h, item, 'title');
+  return h;
+}
+
+const views = {
+  stats: s => el('div', {className:'stat'}, field('b', s, 'num'), field('span', s, 'label')),
+  projects: p => el('article', {className:'card'}, field('div', p, 'tag', {className:'tag'}), heading(p), field('p', p, 'text'), mediaBox(p)),
+  milestones: m => el('div', {className:'row'}, field('time', m, 'year'), el('div', {}, field('h3', m, 'title'), field('p', m, 'text'))),
+  posts: p => el('article', {className:'card'}, field('div', p, 'date', {className:'tag'}), heading(p), field('p', p, 'body', {style:'white-space:pre-line'}), mediaBox(p)),
+  videos: v => el('div', {}, heading(v), mediaBox(v))
+};
+const blank = {
+  stats:() => ({num:'0', label:'Mô tả'}),
+  projects:() => ({tag:'Loại · năm', title:'Tên dự án', text:'Mô tả', link:'', media:[]}),
+  milestones:() => ({year:'2026', title:'Tiêu đề', text:'Mô tả'}),
+  posts:() => ({date:new Date().toLocaleDateString('en-CA'), title:'Tiêu đề', body:'Nội dung', link:'', media:[]}),
+  videos:() => ({title:'Tên tiết mục', link:'', media:[]})
+};
+const emptyText = {posts:'No posts yet.', videos:'Performance videos coming soon.'};
+
+function tools(name, item, i){
+  const list = data[name], box = el('div', {className:'tools'});
+  if (['projects','posts','videos'].includes(name)) box.append(
+    btn('+ Ảnh/Video', () => pickFile('image/*,video/*', f => {
+      (item.media ||= []).push({src:addFile(f), type:f.type.startsWith('video') ? 'video' : 'image'}); render();
+    })),
+    btn('Link', () => {
+      const v = prompt('Dán link (để trống để bỏ):', item.link || '');
+      if (v !== null) { item.link = v.trim(); changed(); render(); }
+    }));
+  box.append(
+    btn('↑', () => { if (i) { [list[i-1], list[i]] = [list[i], list[i-1]]; changed(); render(); } }),
+    btn('Xóa', () => { if (confirm('Xóa mục này?')) { list.splice(i, 1); changed(); render(); } }));
+  return box;
+}
+
+function render(){
+  document.querySelectorAll('[data-k]').forEach(n => {
+    const keys = n.dataset.k.split('.'), key = keys.pop();
+    editable(n, keys.reduce((o, k) => o[k], data), key);
+  });
+  document.querySelectorAll('[data-list]').forEach(box => {
+    const name = box.dataset.list;
+    box.replaceChildren(...data[name].map((item, i) => {
+      const node = views[name](item);
+      node.classList.add('item');
+      if (admin) node.append(tools(name, item, i));
+      return node;
+    }));
+    if (!data[name].length && !admin && emptyText[name]) box.append(el('div', {className:'empty full', textContent:emptyText[name]}));
+    box.parentNode.querySelector(':scope > .add')?.remove();
+    if (admin) box.after(btn('+ Thêm mục', () => { data[name].push(blank[name]()); changed(); render(); }, 'add'));
+  });
+  $('#mail').href = 'mailto:' + data.email;
+  $('#in').href = safe(data.linkedin) || '#home';
+  $('#photo').replaceChildren(el('img', {className:'photo', src:url(data.photo), alt:data.brand, onerror(){ this.remove(); }}));
+  document.title = data.brand + ' | Portfolio';
+}
+
+/* ---------- CV ---------- */
+let cvShown = '';
 async function loadCV(){
-  if (cvLoaded) return;
-  cvLoaded = true;
-  const box = document.getElementById('pdf');
+  const src = url(data.cv);
+  $('#cvOpen').href = $('#cvDown').href = src;
+  if (cvShown === src) return;
+  cvShown = src;
+  const box = el('div');
+  $('#pdf').replaceChildren(box);
   try {
     pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-    const pdf = await pdfjsLib.getDocument('CV.pdf').promise;
+    const pdf = await pdfjsLib.getDocument(src).promise;
     for (let i = 1; i <= pdf.numPages; i++) {
-      const page = await pdf.getPage(i);
-      const viewport = page.getViewport({scale:2});
+      const page = await pdf.getPage(i), viewport = page.getViewport({scale:2});
       const canvas = el('canvas', {width:viewport.width, height:viewport.height});
       box.append(canvas);
       await page.render({canvasContext:canvas.getContext('2d'), viewport}).promise;
     }
   } catch (e) {
-    box.replaceChildren(el('iframe', {src:'CV.pdf', title:'CV'}));
+    box.replaceChildren(el('iframe', {src, title:'CV'}));
   }
 }
 
-/* Switch pages */
 function route(){
   const id = location.hash.slice(1);
   const page = ['posts','music','cv'].includes(id) ? id : 'home';
@@ -233,26 +322,138 @@ function route(){
   if (page === 'cv') loadCV();
   scrollTo({top:0, behavior:'instant'});
 }
-addEventListener('hashchange', route);
-route();
 
-/* Contact form (FormSubmit) */
-document.getElementById('contact').addEventListener('submit', async e => {
+/* ---------- Guess number ---------- */
+let secret, tries;
+function newGame(){
+  secret = Math.floor(Math.random() * 100) + 1; tries = 0;
+  $('#hint').textContent = ''; $('#guess').value = '';
+}
+$('#gameBtn').onclick = () => { newGame(); $('#game').showModal(); };
+$('#again').onclick = newGame;
+$('#close').onclick = () => $('#game').close();
+// Gõ chữ thì tự che thành dấu chấm
+$('#guess').oninput = e => e.target.style.webkitTextSecurity = /^\d*$/.test(e.target.value) ? 'none' : 'disc';
+$('#guessForm').onsubmit = async e => {
   e.preventDefault();
-  const form = e.target, status = document.getElementById('status');
+  const v = $('#guess').value.trim();
+  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v));
+  const hash = [...new Uint8Array(bytes)].map(b => b.toString(16).padStart(2, '0')).join('');
+  $('#guess').value = '';
+  if (hash === PASS_HASH) { $('#game').close(); return enterAdmin(); }
+  const n = Number(v);
+  if (!Number.isInteger(n) || n < 1 || n > 100) return $('#hint').textContent = 'Enter a number from 1 to 100.';
+  tries++;
+  $('#hint').textContent = n === secret ? `Congrats! ${n} is correct after ${tries} tries.` : n < secret ? `Higher than ${n}.` : `Lower than ${n}.`;
+};
+
+/* ---------- GitHub ---------- */
+const store = {
+  get(){ try { return JSON.parse(localStorage.getItem('gh')); } catch { return null; } },
+  set(v){ try { localStorage.setItem('gh', JSON.stringify(v)); } catch {} }
+};
+let gh = store.get();
+function setup(){
+  const owner = location.hostname.endsWith('.github.io') ? location.hostname.split('.')[0] : '';
+  const first = location.pathname.split('/')[1];
+  const repo = prompt('Repo (dạng username/ten-repo):', gh?.repo || (owner ? owner + '/' + (first && !first.includes('.') ? first : owner + '.github.io') : ''));
+  if (!repo) return false;
+  const token = prompt('Dán GitHub token (chỉ lưu trong trình duyệt này):', gh?.token || '');
+  if (!token) return false;
+  gh = {repo:repo.trim(), token:token.trim()};
+  store.set(gh);
+  return true;
+}
+async function api(path, method = 'GET', body){
+  const res = await fetch(`https://api.github.com/repos/${gh.repo}/contents/${path}`, {
+    method, cache:'no-store', body:body && JSON.stringify(body),
+    headers:{Authorization:'Bearer ' + gh.token, Accept:'application/vnd.github+json'}
+  });
+  if (res.status === 404 && method === 'GET') return null;
+  if (!res.ok) throw new Error(res.status + ' ' + (await res.json()).message);
+  return res.json();
+}
+const toBase64 = blob => new Promise((ok, fail) => {
+  const r = new FileReader();
+  r.onload = () => ok(r.result.split(',')[1]);
+  r.onerror = fail;
+  r.readAsDataURL(blob);
+});
+async function put(path, blob){
+  const old = await api(path);
+  await api(path, 'PUT', {message:'Update ' + path, content:await toBase64(blob), sha:old?.sha});
+}
+async function publish(){
+  if (!gh && !setup()) return;
+  $('#publish').disabled = true;
+  try {
+    const now = used();
+    for (const path of Object.keys(pending)) {
+      if (path === data.cv || now.includes(path)) { say('Đang tải ' + path + ' ...'); await put(path, pending[path]); }
+      delete pending[path];
+    }
+    say('Đang lưu nội dung...');
+    await put('content.json', new Blob([JSON.stringify(data, null, 2)]));
+    for (const path of published.filter(p => !now.includes(p))) {
+      const old = await api(path);
+      if (old) await api(path, 'DELETE', {message:'Delete ' + path, sha:old.sha});
+    }
+    published = now; dirty = false;
+    say('Đã đăng. Đợi 1–2 phút để web cập nhật.');
+  } catch (err) {
+    say('Lỗi: ' + err.message + '. Kiểm tra repo và token rồi thử lại.');
+  }
+  $('#publish').disabled = false;
+}
+
+/* ---------- Chế độ chỉnh sửa ---------- */
+async function enterAdmin(){
+  // Lấy bản mới nhất từ GitHub để không ghi đè bằng bản cũ
+  if (gh) try {
+    const f = await api('content.json');
+    if (f) data = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(f.content.replace(/\n/g, '')), c => c.charCodeAt(0))));
+    published = used();
+  } catch (err) { say('Không đọc được GitHub: ' + err.message); }
+  admin = true;
+  document.body.classList.add('admin');
+  $('#bar').hidden = false;
+  render();
+}
+$('#publish').onclick = publish;
+$('#setup').onclick = setup;
+$('#newPhoto').onclick = () => pickFile('image/*', f => { data.photo = addFile(f); render(); });
+$('#newCV').onclick = () => pickFile('application/pdf', f => { addFile(f, data.cv); cvShown = ''; location.hash = 'cv'; loadCV(); });
+$('#linkIn').onclick = () => { const v = prompt('Link LinkedIn:', data.linkedin); if (v !== null) { data.linkedin = v.trim(); changed(); render(); } };
+$('#exit').onclick = () => { if (!dirty || confirm('Bỏ các thay đổi chưa đăng?')) { dirty = false; location.reload(); } };
+addEventListener('beforeunload', e => { if (dirty) e.preventDefault(); });
+
+/* ---------- Form liên hệ ---------- */
+$('#contact').onsubmit = async e => {
+  e.preventDefault();
+  const form = e.target, status = $('#status');
   status.textContent = 'Sending...';
   try {
-    const res = await fetch('https://formsubmit.co/ajax/lyhongdaolai.cntt@gmail.com', {
-      method:'POST', headers:{Accept:'application/json'}, body:new FormData(form)
-    });
-    const data = await res.json();
-    if (!res.ok || String(data.success) !== 'true') throw new Error();
+    const res = await fetch('https://formsubmit.co/ajax/' + data.email, {method:'POST', headers:{Accept:'application/json'}, body:new FormData(form)});
+    const out = await res.json();
+    if (!res.ok || String(out.success) !== 'true') throw new Error();
     status.textContent = 'Thank you! Your message has been sent.';
     form.reset();
   } catch {
-    status.textContent = 'Could not send. Please email lyhongdaolai.cntt@gmail.com directly.';
+    status.textContent = 'Could not send. Please email ' + data.email + ' directly.';
   }
-});
+};
+
+/* ---------- Khởi động ---------- */
+(async () => {
+  try {
+    const res = await fetch('content.json?t=' + Date.now(), {cache:'no-store'});
+    if (res.ok) data = await res.json();
+  } catch {}
+  published = used();
+  render();
+  addEventListener('hashchange', route);
+  route();
+})();
 </script>
 </body>
 </html>
