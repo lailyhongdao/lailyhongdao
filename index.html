@@ -47,7 +47,8 @@ input:focus,textarea:focus{outline:none;border-color:var(--ink)}
 .full{grid-column:1/-1}
 button,.btn{font:inherit;font-size:13px;background:var(--bg);color:var(--ink);border:1px solid var(--ink);border-radius:4px;padding:7px 18px;cursor:pointer;text-decoration:none;justify-self:start}
 button:hover,.btn:hover{background:var(--ink);color:var(--bg)}
-.page-title{font-size:19px;font-weight:600;margin-bottom:20px}
+.page-title{font-size:19px;font-weight:600;margin-bottom:4px}
+.intro{font-size:13px;color:var(--mute);margin-bottom:22px;min-height:1.7em}
 .empty{border:1px dashed var(--line);border-radius:6px;padding:32px;text-align:center;color:var(--mute);font-size:13px}
 .videos{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .videos iframe,.videos video{width:100%;aspect-ratio:16/9;border:1px solid var(--ink);background:#000}
@@ -77,6 +78,14 @@ dialog form{grid-template-columns:1fr}
 #bar[hidden]{display:none}
 body.admin{padding-bottom:110px}
 #msg{width:100%;text-align:center;font-size:12px}
+.trip{padding:22px 0;border-top:1px solid var(--line)}
+.trip>p{font-size:13px;margin-top:6px;white-space:pre-line}
+.trip .media{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:12px;align-items:start}
+.trip .media figure{min-width:0}
+.trip .media img,.trip .media video{aspect-ratio:4/5;margin-top:0}
+.trip .media img{cursor:zoom-in}
+#zoom{width:auto;max-width:94vw;padding:8px}
+#zoom img{display:block;max-width:100%;max-height:88vh;cursor:zoom-out}
 .desc{font-size:12.5px;color:var(--mute);margin-top:6px;min-height:1.7em;white-space:pre-line}
 </style>
 </head>
@@ -85,7 +94,7 @@ body.admin{padding-bottom:110px}
 <header><div class="wrap">
   <a class="brand" href="#home" data-k="brand"></a>
   <nav>
-    <a href="#home">Home</a><a href="#posts">Posts</a><a href="#music">Music</a><a href="#cv">Resume/CV</a>
+    <a href="#home">Home</a><a href="#posts">Posts</a><a href="#music">Music</a><a href="#photography">Photography</a><a href="#cv">Resume/CV</a>
     <button type="button" id="gameBtn">Guess number</button>
   </nav>
 </div></header>
@@ -112,8 +121,9 @@ body.admin{padding-bottom:110px}
     </form>
   </section>
 </div>
-<div class="page" id="posts"><div class="page-title" data-k="t.posts"></div><div data-list="posts"></div></div>
-<div class="page" id="music"><div class="page-title" data-k="t.music"></div><div class="videos" data-list="videos"></div></div>
+<div class="page" id="posts"><div class="page-title" data-k="t.posts"></div><p class="intro" data-k="intro.posts"></p><div data-list="posts"></div></div>
+<div class="page" id="music"><div class="page-title" data-k="t.music"></div><p class="intro" data-k="intro.music"></p><div class="videos" data-list="videos"></div></div>
+<div class="page" id="photography"><div class="page-title" data-k="t.photography"></div><p class="intro" data-k="intro.photography"></p><div data-list="photos"></div></div>
 <div class="page" id="cv"><div class="page-title" data-k="t.cv"></div>
   <div class="bar"><a class="btn" id="cvOpen" target="_blank">Open PDF</a><a class="btn" id="cvDown" download="CV.pdf">Download</a></div>
   <div id="pdf"></div>
@@ -130,6 +140,8 @@ body.admin{padding-bottom:110px}
     <div class="tools"><button>Guess</button><button type="button" id="again">New game</button><button type="button" id="close">Close</button></div>
   </form>
 </dialog>
+
+<dialog id="zoom"><img alt=""></dialog>
 
 <div id="bar" hidden>
   <button id="publish">Đăng lên web</button>
@@ -153,7 +165,8 @@ let data = {
   about:'I am an Information Technology student in Ho Chi Minh City with a background in Literature from the VNUHCM High School for the Gifted. I care about organizational leadership, resource mobilization and music, and I enjoy turning ideas into community projects and live performances. I am interested in how organizations work, how processes can be improved, and how technology can stay human-centered.',
   email:'lyhongdaolai.cntt@gmail.com', linkedin:'https://linkedin.com/in/lailyhongdao',
   location:'Ho Chi Minh City, Vietnam', footer:'© 2026 Lai Ly Hong Dao',
-  t:{about:'About me', glance:'At a glance', projects:'Projects', milestones:'Milestones', contact:'Contact', posts:'Posts', music:'Music', cv:'Resume / CV'},
+  t:{about:'About me', glance:'At a glance', projects:'Projects', milestones:'Milestones', contact:'Contact', posts:'Posts', music:'Music', photography:'Photography', cv:'Resume / CV'},
+  intro:{posts:'Notes and stories from things I am learning and doing.', music:'Performances and violin arrangements.', photography:'Photos from my trips and photowalks.'},
   stats:[
     ['65M+','VND raised for charity in 10 days'], ['45M','VND mobilized for a charity concert'],
     ['45','people led in a 21-song concert'], ['42','visually impaired children supported'],
@@ -174,8 +187,11 @@ let data = {
     ['2024','SE Project','Became Vice President of a community initiative.'],
     ['2023–2026','VNUHCM High School for the Gifted','Literature Specialized Class, GPA 3.88/4.0, Academic Excellence Scholarship.']
   ].map(([year,title,text]) => ({year,title,text})),
-  posts:[], videos:[]
+  posts:[], videos:[], photos:[]
 };
+const DEFAULTS = data;
+// content.json cũ chưa có mục mới thì lấy mặc định
+const merge = d => ({...DEFAULTS, ...d, t:{...DEFAULTS.t, ...d.t}, intro:{...DEFAULTS.intro, ...d.intro}});
 
 const $ = s => document.querySelector(s);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
@@ -185,7 +201,7 @@ const previews = {};                      // đường dẫn -> link xem trướ
 let published = [];                       // file trong media/ đang được dùng
 const url = p => previews[p] || p;
 const safe = u => /^(https?:|mailto:)/i.test(u || '') ? u : '';
-const used = () => [data.photo, ...[...data.projects, ...data.posts, ...data.videos].flatMap(i => (i.media || []).map(m => m.src))].filter(p => p && p.startsWith('media/'));
+const used = () => [data.photo, ...[...data.projects, ...data.posts, ...data.videos, ...data.photos].flatMap(i => (i.media || []).map(m => m.src))].filter(p => p && p.startsWith('media/'));
 const changed = () => { dirty = true; };
 const say = t => $('#msg').textContent = t;
 const btn = (text, onclick, cls = '') => el('button', {type:'button', textContent:text, onclick, className:cls});
@@ -201,18 +217,33 @@ function editable(node, obj, key){
 }
 const field = (tag, obj, key, props) => editable(el(tag, props), obj, key);
 
-function pickFile(accept, done){
-  const input = el('input', {type:'file', accept});
-  input.onchange = () => {
-    const f = input.files[0];
-    if (!f) return;
-    if (f.size > 25e6) return alert('File lớn hơn 25MB. Hãy đưa lên YouTube rồi dán link.');
-    done(f);
+// Thu nhỏ ảnh (tối đa 2000px) và bỏ thông tin vị trí GPS trước khi đăng
+async function shrink(f){
+  if (!f.type.startsWith('image/') || f.type === 'image/gif') return f;
+  const img = await createImageBitmap(f);
+  const k = Math.min(1, 2000 / Math.max(img.width, img.height));
+  const c = el('canvas', {width:Math.round(img.width * k), height:Math.round(img.height * k)});
+  const g = c.getContext('2d');
+  g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+  g.drawImage(img, 0, 0, c.width, c.height);
+  const blob = await new Promise(ok => c.toBlob(ok, 'image/jpeg', 0.85));
+  return new File([blob], f.name.replace(/\.\w+$/, '') + '.jpg', {type:'image/jpeg'});
+}
+function pickFile(accept, done, multiple = false){
+  const input = el('input', {type:'file', accept, multiple});
+  input.onchange = async () => {
+    for (const raw of input.files) {
+      try {
+        const f = await shrink(raw);
+        if (f.size > 25e6) alert(raw.name + ' lớn hơn 25MB. Hãy đưa lên YouTube rồi dán link.');
+        else done(f);
+      } catch { alert('Không đọc được ' + raw.name + '. Hãy đổi ảnh sang JPG hoặc PNG.'); }
+    }
   };
   input.click();
 }
 function addFile(f, path){
-  path = path || 'media/' + Date.now() + '-' + f.name.replace(/[^\w.-]/g, '_');
+  path = path || 'media/' + Date.now() + '-' + Math.floor(Math.random() * 1e4) + '-' + f.name.replace(/[^\w.-]/g, '_');
   pending[path] = f;
   previews[path] = URL.createObjectURL(f);
   changed();
@@ -224,8 +255,11 @@ function mediaBox(item){
   const yt = (item.link || '').match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
   if (yt) box.append(el('iframe', {src:'https://www.youtube.com/embed/' + yt[1], allowFullscreen:true, loading:'lazy'}));
   (item.media || []).forEach((m, i) => {
-    box.append(m.type === 'video' ? el('video', {src:url(m.src), controls:true, preload:'metadata'}) : el('img', {src:url(m.src), alt:item.title || ''}));
-    if (admin) box.append(btn('Xóa ảnh/video này', () => { item.media.splice(i, 1); changed(); render(); }, 'x'));
+    const shot = el('figure', {}, m.type === 'video'
+      ? el('video', {src:url(m.src), controls:true, preload:'metadata'})
+      : el('img', {src:url(m.src), alt:item.title || '', loading:'lazy'}));
+    if (admin) shot.append(btn('Xóa ảnh/video này', () => { item.media.splice(i, 1); changed(); render(); }, 'x'));
+    box.append(shot);
   });
   return box;
 }
@@ -242,6 +276,7 @@ const views = {
   projects: p => el('article', {className:'card'}, field('div', p, 'tag', {className:'tag'}), heading(p), field('p', p, 'text'), mediaBox(p)),
   milestones: m => el('div', {className:'row'}, field('time', m, 'year'), el('div', {}, field('h3', m, 'title'), field('p', m, 'text'))),
   posts: p => el('article', {className:'card'}, field('div', p, 'date', {className:'tag'}), heading(p), field('p', p, 'body', {style:'white-space:pre-line'}), mediaBox(p)),
+  photos: p => el('article', {className:'trip'}, field('div', p, 'date', {className:'tag'}), heading(p), field('p', p, 'desc'), mediaBox(p)),
   videos: v => el('div', {}, heading(v), mediaBox(v), field('p', v, 'desc', {className:'desc'}))
 };
 const blank = {
@@ -249,16 +284,17 @@ const blank = {
   projects:() => ({tag:'Loại · năm', title:'Tên dự án', text:'Mô tả', link:'', media:[]}),
   milestones:() => ({year:'2026', title:'Tiêu đề', text:'Mô tả'}),
   posts:() => ({date:new Date().toLocaleDateString('en-CA'), title:'Tiêu đề', body:'Nội dung', link:'', media:[]}),
+  photos:() => ({date:'Địa điểm · ngày chụp', title:'Tên chuyến đi', desc:'Mô tả', link:'', media:[]}),
   videos:() => ({title:'Tên tiết mục', desc:'Mô tả ngắn', link:'', media:[]})
 };
-const emptyText = {posts:'No posts yet.', videos:'Performance videos coming soon.'};
+const emptyText = {posts:'No posts yet.', videos:'Performance videos coming soon.', photos:'No photos yet.'};
 
 function tools(name, item, i){
   const list = data[name], box = el('div', {className:'tools'});
-  if (['projects','posts','videos'].includes(name)) box.append(
+  if (['projects','posts','videos','photos'].includes(name)) box.append(
     btn('+ Ảnh/Video', () => pickFile('image/*,video/*', f => {
       (item.media ||= []).push({src:addFile(f), type:f.type.startsWith('video') ? 'video' : 'image'}); render();
-    })),
+    }, true)),
     btn('Link', () => {
       const v = prompt('Dán link (để trống để bỏ):', item.link || '');
       if (v !== null) { item.link = v.trim(); changed(); render(); }
@@ -317,7 +353,7 @@ async function loadCV(){
 
 function route(){
   const id = location.hash.slice(1);
-  const page = ['posts','music','cv'].includes(id) ? id : 'home';
+  const page = ['posts','music','photography','cv'].includes(id) ? id : 'home';
   document.querySelectorAll('.page').forEach(p => p.classList.toggle('on', p.id === page));
   document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.hash === '#' + page));
   if (page === 'cv') loadCV();
@@ -412,7 +448,7 @@ async function enterAdmin(){
   // Lấy bản mới nhất từ GitHub để không ghi đè bằng bản cũ
   if (gh) try {
     const f = await api('content.json');
-    if (f) data = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(f.content.replace(/\n/g, '')), c => c.charCodeAt(0))));
+    if (f) data = merge(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(f.content.replace(/\n/g, '')), c => c.charCodeAt(0)))));
     published = used();
   } catch (err) { say('Không đọc được GitHub: ' + err.message); }
   admin = true;
@@ -420,6 +456,12 @@ async function enterAdmin(){
   $('#bar').hidden = false;
   render();
 }
+// Bấm vào ảnh trong Photography để xem lớn
+$('#photography').addEventListener('click', e => {
+  if (e.target.tagName !== 'IMG') return;
+  $('#zoom img').src = e.target.src; $('#zoom').showModal();
+});
+$('#zoom').onclick = () => $('#zoom').close();
 $('#publish').onclick = publish;
 $('#setup').onclick = setup;
 $('#newPhoto').onclick = () => pickFile('image/*', f => { data.photo = addFile(f); render(); });
@@ -448,7 +490,7 @@ $('#contact').onsubmit = async e => {
 (async () => {
   try {
     const res = await fetch('content.json?t=' + Date.now(), {cache:'no-store'});
-    if (res.ok) data = await res.json();
+    if (res.ok) data = merge(await res.json());
   } catch {}
   published = used();
   render();
