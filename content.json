@@ -1,0 +1,145 @@
+{
+  "brand": "Lai Ly Hong Dao",
+  "name": "Hi, I'm Dao.",
+  "sub": "IT student at VNUHCM University of Science · Violinist & keyboardist",
+  "photo": "DaoLai.jpg",
+  "cv": "CV.pdf",
+  "about": "I am an Information Technology student in Ho Chi Minh City with a background in Literature from the VNUHCM High School for the Gifted. I care about organizational leadership, resource mobilization and music, and I enjoy turning ideas into community projects and live performances. I am interested in how organizations work, how processes can be improved, and how technology can stay human-centered.",
+  "email": "lyhongdaolai.cntt@gmail.com",
+  "linkedin": "https://linkedin.com/in/lailyhongdao",
+  "location": "Ho Chi Minh City, Vietnam",
+  "footer": "© 2026 Lai Ly Hong Dao",
+  "t": {
+    "about": "About me",
+    "glance": "At a glance",
+    "projects": "Projects",
+    "milestones": "Milestones",
+    "contact": "Contact",
+    "posts": "Posts",
+    "music": "Music",
+    "cv": "Resume / CV"
+  },
+  "stats": [
+    {
+      "num": "65M+",
+      "label": "VND raised for charity in 10 days"
+    },
+    {
+      "num": "45M",
+      "label": "VND mobilized for a charity concert"
+    },
+    {
+      "num": "45",
+      "label": "people led in a 21-song concert"
+    },
+    {
+      "num": "42",
+      "label": "visually impaired children supported"
+    },
+    {
+      "num": "80K+",
+      "label": "views on 4 MVs with my violin arrangements"
+    },
+    {
+      "num": "10+",
+      "label": "major events performed at"
+    },
+    {
+      "num": "+70%",
+      "label": "program sign-ups through an ambassador campaign"
+    },
+    {
+      "num": "100+",
+      "label": "students engaged in academic programs"
+    }
+  ],
+  "projects": [
+    {
+      "tag": "Music · 2025",
+      "title": "Dong Thanh Tuong Ung",
+      "text": "Head Organizer of a 21-song joint concert. Funded by tickets and 4 sponsors, with all net profits donated to Bung Sang Shelter for the Blind.",
+      "link": "",
+      "media": []
+    },
+    {
+      "tag": "Music · 2023–2026",
+      "title": "PTNK Performing Arts Club",
+      "text": "Vice President, Partnership Lead, violin arranger and keyboardist. Directed the debut minishow \"Tinh-Tinh\" (120+ attendees).",
+      "link": "",
+      "media": []
+    },
+    {
+      "tag": "Community · 2024",
+      "title": "SE Project",
+      "text": "Vice President of a literature-led initiative: trained 50 members, ran a cookie fundraiser and taught 50 underprivileged children.",
+      "link": "",
+      "media": []
+    },
+    {
+      "tag": "Business · 2025",
+      "title": "CanLab Community",
+      "text": "Business Development Intern: go-to-market outreach, user research on 30 responses and a 20-ambassador campaign.",
+      "link": "",
+      "media": []
+    }
+  ],
+  "milestones": [
+    {
+      "year": "2026",
+      "title": "VNUHCM University of Science",
+      "text": "Bachelor of Information Technology, Government STEM Scholarship. Academy Department Intern, Student Activities Board."
+    },
+    {
+      "year": "2026",
+      "title": "Awards",
+      "text": "Silver Team Award, Higher Distinction, World Economics Cup (International). VietSeeds Women Empowerment Scholar."
+    },
+    {
+      "year": "2025",
+      "title": "Economics & music",
+      "text": "Third Prize, Vietnam Economics Olympiad (National). ABRSM Violin Grade 5, Merit."
+    },
+    {
+      "year": "2025",
+      "title": "On stage",
+      "text": "Organized Dong Thanh Tuong Ung. Third Prize at PTNK Got Style."
+    },
+    {
+      "year": "2024",
+      "title": "SE Project",
+      "text": "Became Vice President of a community initiative."
+    },
+    {
+      "year": "2023–2026",
+      "title": "VNUHCM High School for the Gifted",
+      "text": "Literature Specialized Class, GPA 3.88/4.0, Academic Excellence Scholarship."
+    }
+  ],
+  "posts": [],
+  "videos": [
+    {
+      "title": "\"Nua thap ky\" by Hoang Dung",
+      "desc": "Performance video at Dong Thanh Tuong Ung show. One of my favorite songs at the show :D",
+      "link": "https://youtu.be/kcYhTBoLmB0",
+      "media": []
+    },
+    {
+      "title": "\"Toi va em\" by Pink Frog",
+      "desc": "I choked at the beginning :((( but still love this beautiful song",
+      "link": "https://youtu.be/Rfw6351DpOY",
+      "media": []
+    },
+    {
+      "title": "\"Thoi thanh xuan se qua\" by Pham Hong Phuoc",
+      "desc": "Sorry for the video quality :))))) the best event and song I've ever performed",
+      "link": "https://youtu.be/pTQpfdvlb6Q",
+      "media": []
+    },
+    {
+      "title": "\"Tuoi mong mo\" by Pham Duy",
+      "desc": "My first music video project at Performing Arts Club as the team leader",
+      "link": "https://youtu.be/mjpZHPOUCxo",
+      "media": []
+    }
+  ]
+}
