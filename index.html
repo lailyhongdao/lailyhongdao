@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lai Ly Hong Dao | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--mute:#666;--line:#d9d9d9;--bg:#fff}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font:300 14.5px/1.7 "Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:inherit;text-underline-offset:3px}
+.wrap{max-width:820px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--ink);z-index:2}
+header .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;padding-top:12px;padding-bottom:12px}
+.brand{font-weight:600;text-decoration:none;letter-spacing:.02em}
+nav{display:flex;gap:6px}
+nav a{text-decoration:none;font-size:13px;padding:3px 11px;border:1px solid transparent;border-radius:99px}
+nav a:hover{border-color:var(--line)}
+nav a.on{border-color:var(--ink)}
+.page{display:none;padding:40px 0 24px;min-height:70vh}
+.page.on{display:block}
+.hero{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:start}
+h1{font-size:24px;font-weight:600;line-height:1.3}
+.sub{color:var(--mute);font-size:13px;margin:4px 0 16px}
+.photo{width:120px;height:150px;object-fit:cover;border:1px solid var(--ink);filter:grayscale(1)}
+.links{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:13px}
+section{margin-top:44px}
+h2{font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.18em;display:flex;align-items:center;gap:12px;margin-bottom:16px}
+h2::after{content:"";flex:1;border-top:1px solid var(--line)}
+.glance{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-left:1px solid var(--ink)}
+.stat{border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:14px}
+.stat b{display:block;font-size:20px;font-weight:500}
+.stat span{display:block;font-size:12px;color:var(--mute);line-height:1.5}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{border:1px solid var(--line);border-radius:6px;padding:16px}
+.card:hover{border-color:var(--ink)}
+h3{font-size:14.5px;font-weight:500}
+.tag{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--mute)}
+.card p{font-size:13px;margin-top:6px}
+.row{display:grid;grid-template-columns:90px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row time{font-size:13px;font-weight:500}
+.row p{font-size:13px;color:var(--mute)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+input,textarea{width:100%;font:inherit;font-size:13.5px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:9px 11px}
+input:focus,textarea:focus{outline:none;border-color:var(--ink)}
+.full{grid-column:1/-1}
+button,.btn{font:inherit;font-size:13px;background:var(--bg);color:var(--ink);border:1px solid var(--ink);border-radius:4px;padding:7px 18px;cursor:pointer;text-decoration:none;justify-self:start}
+button:hover,.btn:hover{background:var(--ink);color:var(--bg)}
+.page-title{font-size:19px;font-weight:600;margin-bottom:20px}
+.empty{border:1px dashed var(--line);border-radius:6px;padding:32px;text-align:center;color:var(--mute);font-size:13px}
+.videos{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.videos iframe,.videos video{width:100%;aspect-ratio:16/9;border:1px solid var(--ink);background:#000}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:500}
+details p{margin-top:8px;white-space:pre-line}
+.bar{display:flex;gap:10px;margin-bottom:16px}
+#pdf canvas{display:block;width:100%;border:1px solid var(--line);margin-bottom:14px}
+#pdf iframe{width:100%;height:80vh;border:1px solid var(--line)}
+footer{border-top:1px solid var(--line);font-size:12px;color:var(--mute);padding:18px 0;margin-top:30px}
+@media(max-width:620px){
+.hero{grid-template-columns:1fr}.photo{order:-1}
+.glance{grid-template-columns:1fr 1fr}
+.cards,.videos,form{grid-template-columns:1fr}
+.row{grid-template-columns:1fr;gap:2px}
+}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <a class="brand" href="#home">Lai Ly Hong Dao</a>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#posts">Posts</a>
+    <a href="#music">Music</a>
+    <a href="#cv">Resume/CV</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+
+<!-- ========== HOME ========== -->
+<div class="page" id="home">
+  <div class="hero">
+    <div>
+      <h1>Hi, I'm Dao.</h1>
+      <div class="sub">IT student at VNUHCM University of Science · Violinist &amp; keyboardist</div>
+    </div>
+    <!-- Upload photo.jpg next to index.html; hidden if missing -->
+    <img class="photo" src="photo.jpg" alt="Lai Ly Hong Dao" onerror="this.remove()">
+  </div>
+
+  <section>
+    <h2>About me</h2>
+    <p>I am an Information Technology student in Ho Chi Minh City with a background in Literature from the VNUHCM High School for the Gifted. I care about organizational leadership, resource mobilization and music, and I enjoy turning ideas into community projects and live performances. I am interested in how organizations work, how processes can be improved, and how technology can stay human-centered.</p>
+    <div class="links">
+      <a href="mailto:lyhongdaolai.cntt@gmail.com">lyhongdaolai.cntt@gmail.com</a>
+      <a href="https://linkedin.com/in/lailyhongdao" target="_blank" rel="noopener">LinkedIn</a>
+      <span>Ho Chi Minh City, Vietnam</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>At a glance</h2>
+    <div class="glance">
+      <div class="stat"><b>65M+</b><span>VND raised for charity in 10 days</span></div>
+      <div class="stat"><b>45M</b><span>VND mobilized for a charity concert</span></div>
+      <div class="stat"><b>45</b><span>people led in a 21-song concert</span></div>
+      <div class="stat"><b>42</b><span>visually impaired children supported</span></div>
+      <div class="stat"><b>80K+</b><span>views on 4 MVs with my violin arrangements</span></div>
+      <div class="stat"><b>10+</b><span>major events performed at</span></div>
+      <div class="stat"><b>+70%</b><span>program sign-ups through an ambassador campaign</span></div>
+      <div class="stat"><b>100+</b><span>students engaged in academic programs</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Projects</h2>
+    <div class="cards">
+      <article class="card"><div class="tag">Music · 2025</div><h3>Dong Thanh Tuong Ung</h3><p>Head Organizer of a 21-song joint concert. Funded by tickets and 4 sponsors, with all net profits donated to Bung Sang Shelter for the Blind.</p></article>
+      <article class="card"><div class="tag">Music · 2023–2026</div><h3>PTNK Performing Arts Club</h3><p>Vice President, Partnership Lead, violin arranger and keyboardist. Directed the debut minishow "Tinh-Tinh" (120+ attendees).</p></article>
+      <article class="card"><div class="tag">Community · 2024</div><h3>SE Project</h3><p>Vice President of a literature-led initiative: trained 50 members, ran a cookie fundraiser and taught 50 underprivileged children.</p></article>
+      <article class="card"><div class="tag">Business · 2025</div><h3>CanLab Community</h3><p>Business Development Intern: go-to-market outreach, user research on 30 responses and a 20-ambassador campaign.</p></article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Milestones</h2>
+    <div class="row"><time>2026</time><div><h3>VNUHCM University of Science</h3><p>Bachelor of Information Technology, Government STEM Scholarship. Academy Department Intern, Student Activities Board.</p></div></div>
+    <div class="row"><time>2026</time><div><h3>Awards</h3><p>Silver Team Award, Higher Distinction, World Economics Cup (International). VietSeeds Women Empowerment Scholar.</p></div></div>
+    <div class="row"><time>2025</time><div><h3>Economics &amp; music</h3><p>Third Prize, Vietnam Economics Olympiad (National). ABRSM Violin Grade 5, Merit.</p></div></div>
+    <div class="row"><time>2025</time><div><h3>On stage</h3><p>Organized Dong Thanh Tuong Ung. Third Prize at PTNK Got Style.</p></div></div>
+    <div class="row"><time>2024</time><div><h3>SE Project</h3><p>Became Vice President of a community initiative.</p></div></div>
+    <div class="row"><time>2023–2026</time><div><h3>VNUHCM High School for the Gifted</h3><p>Literature Specialized Class, GPA 3.88/4.0, Academic Excellence Scholarship.</p></div></div>
+  </section>
+
+  <section>
+    <h2>Contact</h2>
+    <form id="contact">
+      <input name="name" placeholder="Your name" aria-label="Your name" required>
+      <input name="email" type="email" placeholder="Your email" aria-label="Your email" required>
+      <input class="full" name="_subject" placeholder="Subject" aria-label="Subject" required>
+      <textarea class="full" name="message" rows="5" placeholder="Message" aria-label="Message" required></textarea>
+      <button type="submit">Send message</button>
+      <p id="status" class="full" role="status"></p>
+    </form>
+  </section>
+</div>
+
+<!-- ========== POSTS ========== -->
+<div class="page" id="posts">
+  <div class="page-title">Posts</div>
+  <div id="post-list"></div>
+</div>
+
+<!-- ========== MUSIC ========== -->
+<div class="page" id="music">
+  <div class="page-title">Music</div>
+  <div id="video-list"></div>
+</div>
+
+<!-- ========== CV ========== -->
+<div class="page" id="cv">
+  <div class="page-title">Resume / CV</div>
+  <div class="bar"><a class="btn" href="CV.pdf" target="_blank">Open PDF</a><a class="btn" href="CV.pdf" download>Download</a></div>
+  <div id="pdf"></div>
+</div>
+
+</main>
+<footer><div class="wrap">© 2026 Lai Ly Hong Dao</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+/* ===== EDIT YOUR CONTENT HERE ===== */
+const POSTS = [
+  // {title:"My first post", date:"2026-12-25", body:"Write here..."},
+];
+const VIDEOS = [
+  // YouTube: the code after "v=" in the video link
+  // {title:"Violin cover", youtube:"VIDEO_ID"},
+  // Or a file uploaded to the repo:
+  // {title:"Live at PTNK", file:"videos/live.mp4"},
+];
+/* ================================== */
+
+const el = (tag, props = {}) => Object.assign(document.createElement(tag), props);
+
+const postList = document.getElementById('post-list');
+if (!POSTS.length) postList.append(el('div', {className:'empty', textContent:'No posts yet.'}));
+POSTS.forEach(p => {
+  const d = el('details');
+  d.append(el('summary', {textContent: p.date + ' · ' + p.title}), el('p', {textContent: p.body}));
+  postList.append(d);
+});
+
+const videoList = document.getElementById('video-list');
+if (!VIDEOS.length) videoList.append(el('div', {className:'empty', textContent:'Performance videos coming soon.'}));
+else videoList.className = 'videos';
+VIDEOS.forEach(v => {
+  const fig = el('figure');
+  const player = v.youtube
+    ? el('iframe', {src:'https://www.youtube.com/embed/' + v.youtube, title:v.title, allowFullscreen:true, loading:'lazy'})
+    : el('video', {src:v.file, controls:true, preload:'metadata'});
+  fig.append(player, el('figcaption', {textContent:v.title}));
+  videoList.append(fig);
+});
+
+/* Draw CV.pdf inside the page (also works on phones) */
+let cvLoaded = false;
+async function loadCV(){
+  if (cvLoaded) return;
+  cvLoaded = true;
+  const box = document.getElementById('pdf');
+  try {
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument('CV.pdf').promise;
+    for (let i = 1; i <= pdf.numPages; i++) {
+      const page = await pdf.getPage(i);
+      const viewport = page.getViewport({scale:2});
+      const canvas = el('canvas', {width:viewport.width, height:viewport.height});
+      box.append(canvas);
+      await page.render({canvasContext:canvas.getContext('2d'), viewport}).promise;
+    }
+  } catch (e) {
+    box.replaceChildren(el('iframe', {src:'CV.pdf', title:'CV'}));
+  }
+}
+
+/* Switch pages */
+function route(){
+  const id = location.hash.slice(1);
+  const page = ['posts','music','cv'].includes(id) ? id : 'home';
+  document.querySelectorAll('.page').forEach(p => p.classList.toggle('on', p.id === page));
+  document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.hash === '#' + page));
+  if (page === 'cv') loadCV();
+  scrollTo({top:0, behavior:'instant'});
+}
+addEventListener('hashchange', route);
+route();
+
+/* Contact form (FormSubmit) */
+document.getElementById('contact').addEventListener('submit', async e => {
+  e.preventDefault();
+  const form = e.target, status = document.getElementById('status');
+  status.textContent = 'Sending...';
+  try {
+    const res = await fetch('https://formsubmit.co/ajax/lyhongdaolai.cntt@gmail.com', {
+      method:'POST', headers:{Accept:'application/json'}, body:new FormData(form)
+    });
+    const data = await res.json();
+    if (!res.ok || String(data.success) !== 'true') throw new Error();
+    status.textContent = 'Thank you! Your message has been sent.';
+    form.reset();
+  } catch {
+    status.textContent = 'Could not send. Please email lyhongdaolai.cntt@gmail.com directly.';
+  }
+});
+</script>
+</body>
+</html>
