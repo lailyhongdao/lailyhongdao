@@ -121,7 +121,29 @@
       "text": "Literature Specialized Class, GPA 3.88/4.0, Academic Excellence Scholarship."
     }
   ],
-  "posts": [],
+  "posts": [
+    {
+      "date": "2026-12-26",
+      "title": "My running log",
+      "body": "I started to run 6 months ago",
+      "link": "",
+      "media": []
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Sharing my 2025 wrapped on Spotify and Youtube",
+      "body": "Nội dung",
+      "link": "",
+      "media": []
+    },
+    {
+      "date": "2026-12-26",
+      "title": "My reflection on \"self-learning\"",
+      "body": "Nội dung",
+      "link": "",
+      "media": []
+    }
+  ],
   "videos": [
     {
       "title": "\"Nua thap ky\" by Hoang Dung",
