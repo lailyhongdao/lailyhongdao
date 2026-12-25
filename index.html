@@ -21,10 +21,9 @@ nav a:hover{border-color:var(--line)}
 nav a.on{border-color:var(--ink)}
 .page{display:none;padding:40px 0 24px;min-height:70vh}
 .page.on{display:block}
-.hero{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:start}
 h1{font-size:24px;font-weight:600;line-height:1.3}
 .sub{color:var(--mute);font-size:13px;margin:4px 0 16px}
-.photo{width:120px;height:150px;object-fit:cover;border:1px solid var(--ink);filter:grayscale(1)}
+.photo{display:block;width:180px;height:225px;object-fit:cover;border:1px solid var(--ink);filter:grayscale(1)}
 .links{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:13px}
 section{margin-top:44px}
 h2{font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.18em;display:flex;align-items:center;gap:12px;margin-bottom:16px}
@@ -60,7 +59,6 @@ details p{margin-top:8px;white-space:pre-line}
 #pdf iframe{width:100%;height:80vh;border:1px solid var(--line)}
 footer{border-top:1px solid var(--line);font-size:12px;color:var(--mute);padding:18px 0;margin-top:30px}
 @media(max-width:620px){
-.hero{grid-template-columns:1fr}.photo{order:-1}
 .glance{grid-template-columns:1fr 1fr}
 .cards,.videos,form{grid-template-columns:1fr}
 .row{grid-template-columns:1fr;gap:2px}
@@ -84,12 +82,10 @@ footer{border-top:1px solid var(--line);font-size:12px;color:var(--mute);padding
 <!-- ========== HOME ========== -->
 <div class="page" id="home">
   <div class="hero">
-    <div>
-      <h1>Hi, I'm Dao.</h1>
-      <div class="sub">IT student at VNUHCM University of Science · Violinist &amp; keyboardist</div>
-    </div>
-    <!-- Upload photo.jpg next to index.html; hidden if missing -->
-    <img class="photo" src="photo.jpg" alt="Lai Ly Hong Dao" onerror="this.remove()">
+    <h1>Hi, I'm Dao.</h1>
+    <div class="sub">IT student at VNUHCM University of Science · Violinist &amp; keyboardist</div>
+    <!-- Upload DaoLai.jpg next to index.html; hidden if missing -->
+    <img class="photo" src="DaoLai.jpg" alt="Lai Ly Hong Dao" onerror="this.remove()">
   </div>
 
   <section>
