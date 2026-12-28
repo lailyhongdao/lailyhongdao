@@ -220,6 +220,26 @@
           "type": "image"
         }
       ]
+    },
+    {
+      "date": "SUMMER SHOW · 2023, 2024, 2025",
+      "title": "Group photos after the shows",
+      "desc": "From 3 summer shows",
+      "link": "",
+      "media": [
+        {
+          "src": "media/1798444798987-2291-v9.jpg",
+          "type": "image"
+        },
+        {
+          "src": "media/1798444799266-7032-v8.jpg",
+          "type": "image"
+        },
+        {
+          "src": "media/1798444799345-3278-v7.jpg",
+          "type": "image"
+        }
+      ]
     }
   ]
 }
