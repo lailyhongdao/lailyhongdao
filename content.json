@@ -17,13 +17,13 @@
     "contact": "Contact",
     "posts": "Posts",
     "music": "Music",
-    "photography": "Photography",
+    "photography": "Photos & Stories",
     "cv": "Resume / CV"
   },
   "intro": {
     "posts": "Cause I love to write about the things I do...",
     "music": "I do music xd",
-    "photography": "\"We keep this love in a photograph\""
+    "photography": ""
   },
   "stats": [
     {
@@ -184,5 +184,42 @@
       "media": []
     }
   ],
-  "photos": []
+  "photos": [
+    {
+      "date": "LIVE PERFORMANCES · VIOLIN",
+      "title": "Photos from my performances",
+      "desc": "",
+      "link": "",
+      "media": [
+        {
+          "src": "media/1798444416262-489-v6.jpg",
+          "type": "image"
+        },
+        {
+          "src": "media/1798444416362-3018-v5.jpg",
+          "type": "image"
+        },
+        {
+          "src": "media/1798444416443-3536-v4.jpg",
+          "type": "image"
+        },
+        {
+          "src": "media/1798444416503-702-c4.jpg",
+          "type": "image"
+        },
+        {
+          "src": "media/1798444416618-8392-v3.jpg",
+          "type": "image"
+        },
+        {
+          "src": "media/1798444416687-9558-v2.jpg",
+          "type": "image"
+        },
+        {
+          "src": "media/1798444416762-1936-v1.jpg",
+          "type": "image"
+        }
+      ]
+    }
+  ]
 }
